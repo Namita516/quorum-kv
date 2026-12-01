@@ -17,6 +17,13 @@ class DoublyLinkedList:
         after=node.next
         before.next=after
         after.prev=before
+        node.prev=None
+        node.next=None
+
+    def move_to_front(self,node):
+        self.remove_node(node)
+        self.add_to_front(node)
+        
     def pop_tail(self):
         if self.tail.prev is self.head:
             return None
