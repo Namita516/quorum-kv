@@ -42,7 +42,7 @@ def test_delete_key():
     cache.set("A", 1)
     assert cache.delete("A") is True
     assert len(cache)==0
-    cache.delete("A") is False
+    assert cache.delete("A") is False
     cache.set("A",1)
     assert cache.get("A") == 1
 

@@ -34,8 +34,9 @@ def test_add_to_front():
     assert dll.head.next==node_c
     assert node_c.next==node_b
     order = walk_forward(dll)
-    walk_backward(dll) == ["A", "B", "C"]
+    assert walk_backward(dll) == ["A", "B", "C"]
     assert order == ["C", "B", "A"]
+
 
 def test_remove_middle():
     dll=make_clean_list()
@@ -91,7 +92,7 @@ def test_move_to_front():
     dll.move_to_front(node_a)
     order=walk_forward(dll)
     assert order==["A","C","B"]
-    walk_backward(dll) == ["B", "C", "A"]
+    assert walk_backward(dll) == ["B", "C", "A"]
 
 def test_remove_clears_pointers():
     dll=make_clean_list()
