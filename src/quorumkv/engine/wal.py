@@ -12,6 +12,11 @@ class WAL:
         self._file.write(line + "\n")
         self._file.flush()
         os.fsync(self._file.fileno())
-        
+
     def close(self):
         self._file.close()
+
+    def replay(self):
+        with open(self.path, "r", encoding="utf-8") as f:
+            for line in f:
+                yield json.loads(line)
