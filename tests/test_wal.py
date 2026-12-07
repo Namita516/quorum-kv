@@ -1,5 +1,5 @@
+import json
 from quorumkv.engine.wal import WAL
-
 def test_append_writes_lines(tmp_path):
     path = tmp_path / "wal.log"
     wal = WAL(path)
