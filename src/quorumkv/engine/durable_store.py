@@ -40,3 +40,10 @@ class DurableStore:
 
     def __contains__(self, key):
         return key in self._store
+
+    def compact(self):
+        records = (
+            {"op": "set", "key": k, "value": v}
+            for k, v in self._store.items_oldest_first()
+        )
+        self._wal.rewrite(records)

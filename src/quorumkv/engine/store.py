@@ -30,3 +30,6 @@ class Store:
 
     def __contains__(self, key):
         return key in self._cache
+
+    def items_oldest_first(self):
+        return self._cache.items_oldest_first()

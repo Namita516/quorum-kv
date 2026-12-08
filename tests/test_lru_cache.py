@@ -82,3 +82,10 @@ def test_dict_and_list_stay_in_sync():
         assert set(keys_in_list) == set(c._map.keys())
         assert len(keys_in_list) == len(c._map)
         assert len(c) <= 5
+
+def test_items_oldest_first():
+    cache = LRUCache(3)
+    cache.set("A", 1)
+    cache.set("B", 2)
+    cache.set("C", 3)
+    assert list(cache.items_oldest_first())==[("A",1),("B",2),("C",3)]

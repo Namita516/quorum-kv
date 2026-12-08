@@ -44,3 +44,9 @@ class LRUCache:
 
     def __len__(self):
         return len(self._map)
+
+    def items_oldest_first(self):
+        node = self._list.tail.prev
+        while node is not self._list.head:
+            yield node.key, node.value
+            node = node.prev

@@ -5,6 +5,9 @@ import os
 class WAL:
     def __init__(self, path, fsync=True):
         self.path = path
+        tmp = str(path) + ".tmp"
+        if os.path.exists(tmp):
+            os.remove(tmp)
         self._fsync = fsync 
         self._truncate_torn_tail()
         self._file = open(path, "a", encoding="utf-8")
@@ -46,3 +49,14 @@ class WAL:
         self._file.flush()
         if self._fsync:                           # ★
             os.fsync(self._file.fileno())
+
+    def rewrite(self, records):
+        tmp_path = str(self.path) + ".tmp"
+        with open(tmp_path, "w", encoding="utf-8") as f:
+            for record in records:
+                f.write(json.dumps(record) + "\n")
+            f.flush()
+            os.fsync(f.fileno())                   # snapshot fully on disk first
+        self._file.close()
+        os.replace(tmp_path, self.path)            # ★ atomic swap
+        self._file = open(self.path, "a", encoding="utf-8")
