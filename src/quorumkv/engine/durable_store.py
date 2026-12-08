@@ -3,9 +3,9 @@ from .wal import WAL
 
 
 class DurableStore:
-    def __init__(self, capacity, wal_path):
+    def __init__(self, capacity, wal_path, fsync=True):
         self._store = Store(capacity)
-        self._wal = WAL(wal_path)
+        self._wal = WAL(wal_path, fsync=fsync)
         self._recover()
 
     def _recover(self):
@@ -25,7 +25,7 @@ class DurableStore:
     def delete(self, key):
         self._wal.append({"op": "del", "key": key})
         self._store.delete(key)
-        
+
     def get(self, key):
         return self._store.get(key)
 

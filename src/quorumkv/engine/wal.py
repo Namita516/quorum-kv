@@ -3,8 +3,9 @@ import os
 
 
 class WAL:
-    def __init__(self, path):
+    def __init__(self, path, fsync=True):
         self.path = path
+        self._fsync = fsync 
         self._truncate_torn_tail()
         self._file = open(path, "a", encoding="utf-8")
 
@@ -38,3 +39,10 @@ class WAL:
             keep = data.rfind(b"\n") + 1           # keep everything up to the last full line
             with open(self.path, "r+b") as f:
                 f.truncate(keep)
+
+    def append(self, record):
+        line = json.dumps(record)
+        self._file.write(line + "\n")
+        self._file.flush()
+        if self._fsync:                           # ★
+            os.fsync(self._file.fileno())
